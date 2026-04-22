@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبتي الرقمية</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <nav class="navbar glass">
+        <div class="nav-content">
+            <h1 class="logo"><i class="fa-solid fa-book-open"></i> مكتبتي</h1>
+            <div class="nav-actions">
+                <button id="topFavoritesBtn" class="btn-secondary">
+                    <i class="fa-regular fa-heart"></i> المفضلات
+                </button>
+                <button id="addBookBtn" class="btn-primary">
+                    <i class="fa-solid fa-plus"></i> إضافة كتاب
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <h2 id="pageTitle">الكتب المضافة حديثاً</h2>
+            <div class="header-actions">
+                <div class="search-bar glass">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ابحث عن كتاب...">
+                </div>
+            </div>
+        </header>
+
+        <div id="booksGrid" class="books-grid">
+            <!-- Books will be injected here via JS -->
+            <div class="loading-state">جاري تحميل الكتب...</div>
+        </div>
+    </main>
+
+    <!-- Add Book Modal -->
+    <div id="addBookModal" class="modal-overlay hidden">
+        <div class="modal glass-strong">
+            <div class="modal-header">
+                <h2>إضافة كتاب جديد</h2>
+                <button id="closeModalBtn" class="close-btn"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <form id="addBookForm">
+                <div class="form-group">
+                    <label for="bookTitle">عنوان الكتاب</label>
+                    <input type="text" id="bookTitle" required placeholder="مثال: مقدمة ابن خلدون">
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">المؤلف</label>
+                    <input type="text" id="bookAuthor" required placeholder="مثال: ابن خلدون">
+                </div>
+                <div class="form-group file-group">
+                    <label>غلاف الكتاب (صورة)</label>
+                    <div class="file-upload-box">
+                        <input type="file" id="bookCover" accept="image/*" required>
+                        <i class="fa-regular fa-image"></i>
+                        <span>اختر صورة أو اسحبها هنا</span>
+                    </div>
+                </div>
+                <div class="form-group file-group">
+                    <label>ملف الكتاب (PDF)</label>
+                    <div class="file-upload-box">
+                        <input type="file" id="bookPdf" accept="application/pdf" required>
+                        <i class="fa-regular fa-file-pdf"></i>
+                        <span>اختر ملف PDF أو اسحبه هنا</span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary btn-block">حفظ الكتاب</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- IndexedDB Polyfill/Helper (localforage makes it extremely easy) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
